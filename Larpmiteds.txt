@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>/larpmiteds — Premium Limiteds</title>
+<meta property="og:title" content="/larpmiteds — Premium Limiteds">
+<meta property="og:description" content="Premium limiteds. Fast delivery.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050505;
+    --red: #e11d2e;
+    --red-glow: #ff2a3c;
+    --text: #f5f5f5;
+    --muted: #a1a1aa;
+    --border: rgba(225,29,46,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .particle {
+    position: absolute; width: 3px; height: 3px;
+    background: rgba(255,255,255,0.55); border-radius: 50%;
+    animation: fall linear infinite; will-change: transform, opacity;
+  }
+  @keyframes fall { to { transform: translateY(100vh); opacity: 0; } }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.4rem;
+    background: rgba(5,5,5,0.85); backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(225,29,46,0.18);
+  }
+  .brand { display: flex; align-items: center; gap: 0.7rem; }
+  .nav-logo-wrap {
+    width: 40px; height: 40px; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: 0 0 16px rgba(225,29,46,0.4);
+    background: linear-gradient(135deg, #1a050a, #400b14);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .logo-text {
+    font-weight: 900; font-size: 1.3rem; letter-spacing: -0.03em;
+    background: linear-gradient(90deg, #fff, var(--red-glow));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-right { display: flex; gap: 0.55rem; align-items: center; }
+  .nav-admin {
+    background: transparent; color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 0.5rem 0.95rem; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    transition: 0.2s;
+  }
+  .nav-admin:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+  .nav-cta {
+    background: var(--red); color: white;
+    padding: 0.5rem 1.15rem; border-radius: 999px;
+    font-weight: 700; font-size: 0.9rem; text-decoration: none;
+    box-shadow: 0 0 22px rgba(225,29,46,0.5);
+    transition: 0.2s;
+  }
+  .nav-cta:hover { box-shadow: 0 0 30px rgba(225,29,46,0.8); transform: translateY(-1px); }
+
+  .hero {
+    min-height: 85vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 6.5rem 1.2rem 2.5rem; position: relative;
+  }
+  .hero-glow {
+    position: absolute; width: 540px; height: 540px;
+    background: radial-gradient(circle, rgba(225,29,46,0.22) 0%, transparent 70%);
+    top: 45%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .logo-img-wrap {
+    width: min(260px, 68vw); aspect-ratio: 1/1;
+    border-radius: 22%; overflow: hidden;
+    margin-bottom: 1.8rem;
+    filter: drop-shadow(0 0 40px rgba(225,29,46,0.65));
+    animation: float 6s ease-in-out infinite;
+    border: 1px solid rgba(225,29,46,0.4);
+    background: linear-gradient(135deg, #1a050a, #400b14);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 8vw, 4rem); font-weight: 900;
+    margin-bottom: 0.6rem; letter-spacing: -0.03em;
+    background: linear-gradient(180deg, #fff 15%, #ff4d5e 90%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--muted); font-size: 1.1rem;
+    max-width: 420px; margin: 0 auto 2rem;
+  }
+  .btn-row {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    justify-content: center; width: 100%; max-width: 420px;
+  }
+  .btn {
+    padding: 0.85rem 1.7rem; border-radius: 999px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none;
+    transition: 0.2s;
+  }
+  .btn-primary { background: var(--red); color: white; box-shadow: 0 0 24px rgba(225,29,46,0.5); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(225,29,46,0.8); }
+  .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.05); }
+
+  .trust-strip {
+    display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 2.6rem; max-width: 500px;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.78rem; color: var(--muted);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 0.4rem 0.8rem; border-radius: 999px;
+  }
+  .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+
+  section {
+    position: relative; z-index: 1;
+    padding: 3.5rem 1.2rem; max-width: 1100px; margin: 0 auto;
+  }
+  .section-title {
+    font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em;
+    text-align: center; margin-bottom: 0.4rem;
+  }
+  .section-sub { text-align: center; color: var(--muted); margin-bottom: 2.4rem; }
+
+  .catalog-grid {
+    display: grid; gap: 1.2rem;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  }
+  .product-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    border: 1px solid var(--border);
+    border-radius: 1.4rem; padding: 1.2rem;
+    text-align: center;
+    display: flex; flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(225,29,46,0.55);
+    box-shadow: 0 16px 40px -12px rgba(225,29,46,0.45);
+  }
+  .product-img-wrap {
+    width: 100%; aspect-ratio: 1/1; border-radius: 1rem;
+    overflow: hidden; margin-bottom: 1rem;
+    background: radial-gradient(circle at center, #1a050a, #0c0c0c);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .product-name {
+    font-size: 1.08rem; font-weight: 700; margin-bottom: 0.2rem;
+    background: linear-gradient(180deg, #fff, #d4d4d8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .product-price {
+    font-size: 1.35rem; font-weight: 900; color: var(--red-glow);
+    margin-bottom: 1rem; letter-spacing: -0.02em;
+  }
+  .pay-buttons { display: flex; flex-direction: column; gap: 0.55rem; margin-top: auto; }
+  .pay-btn {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0.75rem; border-radius: 11px;
+    font-weight: 700; font-size: 0.92rem; text-decoration: none;
+    transition: 0.2s; border: none; cursor: pointer; font-family: inherit;
+  }
+  .paypal-btn { background: #0070ba; color: white; }
+  .paypal-btn:hover { background: #005ea6; transform: translateY(-1px); }
+  .apple-btn { background: #000; color: white; border: 1px solid #333; }
+  .apple-btn:hover { background: #111; transform: translateY(-1px); }
+
+  .copy-row {
+    margin-top: 0.75rem; display: flex; gap: 0.4rem;
+    justify-content: center; align-items: center; flex-wrap: wrap;
+  }
+  .copy-btn {
+    background: rgba(255,255,255,0.06); color: var(--text);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.4rem 0.7rem; border-radius: 8px;
+    font-size: 0.72rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.12); }
+  .orderId { font-family: monospace; font-size: 0.68rem; color: var(--muted); }
+
+  .info-box {
+    background: rgba(225,29,46,0.07);
+    border: 1px solid rgba(225,29,46,0.22);
+    border-radius: 1.2rem; padding: 1.5rem; text-align: center;
+    max-width: 440px; margin: 2.4rem auto 0; font-size: 0.92rem; color: var(--muted);
+  }
+  .info-box strong { color: var(--text); }
+
+  footer {
+    text-align: center; padding: 2.5rem 1.2rem 3.5rem;
+    color: var(--muted); font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer a { color: var(--red-glow); text-decoration: none; }
+
+  #dashboard {
+    display: none;
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto;
+    padding: 6.5rem 1.2rem 3rem;
+  }
+  #dashboard.open { display: block; }
+  .dash-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+  }
+  .dash-head h2 { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em; }
+  .dash-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .dash-btn {
+    background: rgba(255,255,255,0.06); color: var(--text);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.5rem 0.95rem; border-radius: 8px;
+    font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .dash-btn:hover { background: rgba(255,255,255,0.12); }
+  .dash-btn.danger { color: var(--red-glow); border-color: rgba(225,29,46,0.3); }
+
+  .dash-stats {
+    display: grid; gap: 0.9rem; margin-bottom: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+  .stat {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-val { font-size: 1.6rem; font-weight: 900; margin-top: 0.25rem; letter-spacing: -0.02em; }
+
+  .order-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .order-table th, .order-table td {
+    text-align: left; padding: 0.8rem 0.6rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .order-table th { color: var(--muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .pill {
+    display: inline-block; padding: 0.22rem 0.6rem;
+    border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .pill.paid { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .pill.unpaid { background: rgba(225,29,46,0.15); color: var(--red-glow); }
+  .pill.done { background: rgba(59,130,246,0.15); color: #60a5fa; }
+  .row-btn {
+    background: transparent; color: var(--text);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.35rem 0.7rem; border-radius: 6px;
+    font-size: 0.72rem; cursor: pointer; font-family: inherit;
+  }
+  .row-btn:hover { background: rgba(255,255,255,0.08); }
+  .empty-state { text-align: center; color: var(--muted); padding: 3rem 0; font-size: 0.9rem; }
+
+  @media (max-width: 480px) {
+    nav { padding: 0.85rem 1rem; }
+    .logo-text { font-size: 1.1rem; }
+    .nav-logo-wrap { width: 34px; height: 34px; }
+    .nav-admin { padding: 0.45rem 0.8rem; font-size: 0.78rem; }
+    .nav-cta { padding: 0.45rem 1rem; font-size: 0.85rem; }
+    .btn-row { flex-direction: column; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<nav>
+  <div class="brand">
+    <div class="nav-logo-wrap">
+      <img src="./logo.png" alt="" class="nav-logo" onerror="this.style.display='none'">
+    </div>
+    <div class="logo-text">/larpmiteds</div>
+  </div>
+  <div class="nav-right">
+    <button class="nav-admin" onclick="toggleDashboard()">Dashboard</button>
+    <a href="https://discord.gg/larpmiteds" class="nav-cta" target="_blank" rel="noopener">Discord</a>
+  </div>
+</nav>
+
+<main id="storefront">
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="logo-img-wrap">
+    <img src="./logo.png" alt="/larpmiteds" class="logo-img" onerror="this.style.display='none'">
+  </div>
+  <h1>/larpmiteds</h1>
+  <p>Premium limiteds. Fast delivery.</p>
+  <div class="btn-row">
+    <a href="#shop" class="btn btn-primary">Shop Now</a>
+    <a href="https://discord.gg/larpmiteds" class="btn btn-ghost" target="_blank" rel="noopener">Join Discord</a>
+  </div>
+
+  <div class="trust-strip">
+    <div class="trust-item"><span class="trust-dot"></span>Instant delivery</div>
+    <div class="trust-item"><span class="trust-dot"></span>Vouched sellers</div>
+    <div class="trust-item"><span class="trust-dot"></span>Discord support</div>
+  </div>
+</section>
+
+<section id="shop">
+  <h2 class="section-title">Catalog</h2>
+  <p class="section-sub">Every item is delivered via Discord ticket.</p>
+
+  <div class="catalog-grid" id="catalog"></div>
+
+  <div class="info-box">
+    <strong>After paying:</strong> open a ticket in Discord and paste your
+    <strong>Order ID</strong> + the payment app you used. We deliver within minutes.
+  </div>
+</section>
+</main>
+
+<section id="dashboard">
+  <div class="dash-head">
+    <h2>Dashboard</h2>
+    <div class="dash-actions">
+      <button class="dash-btn" onclick="exportOrders()">Export JSON</button>
+      <button class="dash-btn danger" onclick="clearOrders()">Clear all</button>
+      <button class="dash-btn" onclick="toggleDashboard()">Close</button>
+    </div>
+  </div>
+
+  <div class="dash-stats">
+    <div class="stat"><div class="stat-label">Total orders</div><div class="stat-val" id="stat-total">0</div></div>
+    <div class="stat"><div class="stat-label">Unpaid</div><div class="stat-val" id="stat-unpaid">0</div></div>
+    <div class="stat"><div class="stat-label">Paid</div><div class="stat-val" id="stat-paid">0</div></div>
+    <div class="stat"><div class="stat-label">Delivered</div><div class="stat-val" id="stat-done">0</div></div>
+    <div class="stat"><div class="stat-label">Revenue ($)</div><div class="stat-val" id="stat-rev">0.00</div></div>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="order-table" id="order-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Item</th>
+          <th>Price</th>
+          <th>Method</th>
+          <th>Created</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="order-body"></tbody>
+    </table>
+    <div class="empty-state" id="empty-state">No orders yet. Orders appear when a buyer taps a pay button.</div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 /larpmiteds</p>
+  <p style="margin-top:0.4rem"><a href="https://discord.gg/larpmiteds" target="_blank" rel="noopener">discord.gg/larpmiteds</a></p>
+  <p style="margin-top:0.5rem;font-size:0.8rem">Not affiliated with Roblox Corporation</p>
+</footer>
+
+<script>
+  const PAY_PHONE = "6264881193";
+
+  // Local files in the repo — uploaded alongside index.html
+  const LOGO_URL  = "./logo.png";
+  const THUMB_URL = "./crown.webp";
+
+  const ITEMS = [
+    {
+      id: "black-queen-night",
+      name: "Black Queen Of The Night",
+      price: "3.00",
+      thumb: THUMB_URL
+    }
+  ];
+
+  const container = document.getElementById('particles');
+  const isMobile  = window.matchMedia('(max-width: 640px)').matches;
+  const N = isMobile ? 18 : 35;
+  for (let i = 0; i < N; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (5 + Math.random() * 7) + 's';
+    p.style.animationDelay = Math.random() * 4 + 's';
+    p.style.opacity = 0.25 + Math.random() * 0.4;
+    container.appendChild(p);
+  }
+
+  const ORDERS_KEY = 'larp_orders_v2';
+  function loadOrders() {
+    try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); }
+    catch { return []; }
+  }
+  function saveOrders(arr) { localStorage.setItem(ORDERS_KEY, JSON.stringify(arr)); }
+  function newOrderId() {
+    return 'LARP-' + Date.now().toString(36).toUpperCase() + '-' +
+           Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+  function recordOrder(item, method) {
+    const orders = loadOrders();
+    const order = {
+      id: newOrderId(),
+      itemId: item.id,
+      itemName: item.name,
+      price: item.price,
+      method,
+      createdAt: Date.now(),
+      status: 'unpaid'
+    };
+    orders.push(order);
+    saveOrders(orders);
+    return order;
+  }
+
+  function renderCatalog() {
+    const grid = document.getElementById('catalog');
+    grid.innerHTML = '';
+    ITEMS.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-img-wrap">
+          <img src="${item.thumb}" alt="${item.name}" class="product-img" onerror="this.style.display='none'">
+        </div>
+        <div class="product-name">${item.name}</div>
+        <div class="product-price">$${item.price}</div>
+        <div class="pay-buttons">
+          <button class="pay-btn paypal-btn" data-id="${item.id}" data-method="paypal">
+            Pay with PayPal — $${item.price}
+          </button>
+          <button class="pay-btn apple-btn" data-id="${item.id}" data-method="applecash">
+            Pay with Apple Cash — $${item.price}
+          </button>
+        </div>
+        <div class="copy-row">
+          <button class="copy-btn" data-copy="${item.id}">Copy Order ID</button>
+          <span class="orderId" data-oid="${item.id}"></span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    grid.querySelectorAll('.pay-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = ITEMS.find(i => i.id === btn.dataset.id);
+        if (!item) return;
+        const order = recordOrder(item, btn.dataset.method);
+        const oidEl = grid.querySelector(`[data-oid="${item.id}"]`);
+        if (oidEl) oidEl.textContent = order.id;
+
+        if (btn.dataset.method === 'paypal') {
+          window.open(`https://paypal.me/ALeyva494/${item.price}`, '_blank', 'noopener');
+        } else {
+          const body = encodeURIComponent(
+            `Apple Cash request — ${item.name} — $${item.price} — Order ${order.id}`
+          );
+          const isAndroid = /android/i.test(navigator.userAgent);
+          const href = isAndroid
+            ? `sms:${PAY_PHONE}?body=${body}`
+            : `sms:${PAY_PHONE}&body=${body}`;
+          window.location.href = href;
+        }
+      });
+    });
+
+    grid.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const oidEl = grid.querySelector(`[data-oid="${btn.dataset.copy}"]`);
+        if (!oidEl || !oidEl.textContent) return;
+        navigator.clipboard.writeText(oidEl.textContent).then(() => {
+          const old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => btn.textContent = old, 1200);
+        });
+      });
+    });
+  }
+
+  function toggleDashboard() {
+    const dash = document.getElementById('dashboard');
+    const store = document.getElementById('storefront');
+    const open = dash.classList.toggle('open');
+    store.style.display = open ? 'none' : '';
+    if (open) renderDashboard();
+  }
+
+  function renderDashboard() {
+    const orders = loadOrders().sort((a,b) => b.createdAt - a.createdAt);
+    const body = document.getElementById('order-body');
+    const empty = document.getElementById('empty-state');
+    body.innerHTML = '';
+
+    if (orders.length === 0) {
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+    }
+
+    orders.forEach(o => {
+      const tr = document.createElement('tr');
+      const pillClass = o.status === 'delivered' ? 'done' : o.status === 'paid' ? 'paid' : 'unpaid';
+      tr.innerHTML = `
+        <td style="font-family:monospace">${o.id}</td>
+        <td>${o.itemName}</td>
+        <td>$${o.price}</td>
+        <td>${o.method}</td>
+        <td>${new Date(o.createdAt).toLocaleString()}</td>
+        <td><span class="pill ${pillClass}">${o.status}</span></td>
+        <td><button class="row-btn" data-id="${o.id}">${o.status === 'delivered' ? 'Reopen' : 'Mark delivered'}</button></td>
+      `;
+      body.appendChild(tr);
+    });
+
+    body.querySelectorAll('.row-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const all = loadOrders();
+        const o = all.find(x => x.id === btn.dataset.id);
+        if (!o) return;
+        o.status = o.status === 'delivered' ? 'paid' : 'delivered';
+        saveOrders(all);
+        renderDashboard();
+      });
+    });
+
+    const total = orders.length;
+    const unpaid = orders.filter(o => o.status === 'unpaid').length;
+    const paid = orders.filter(o => o.status === 'paid').length;
+    const done = orders.filter(o => o.status === 'delivered').length;
+    const rev = orders.filter(o => o.status !== 'unpaid')
+                      .reduce((s, o) => s + parseFloat(o.price || 0), 0);
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-unpaid').textContent = unpaid;
+    document.getElementById('stat-paid').textContent = paid;
+    document.getElementById('stat-done').textContent = done;
+    document.getElementById('stat-rev').textContent = rev.toFixed(2);
+  }
+
+  function exportOrders() {
+    const data = loadOrders();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `larp-orders-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function clearOrders() {
+    if (!confirm('Delete all local orders? This cannot be undone.')) return;
+    saveOrders([]);
+    renderDashboard();
+  }
+
+  renderCatalog();
+</script>
+</body>
+</html>
